@@ -1,0 +1,22 @@
+# Binaries
+warroom
+*.exe
+
+# Test/coverage
+*.out
+*.test
+coverage.txt
+
+# Editor
+.idea/
+.vscode/
+.DS_Store
+
+# Local secrets
+.env
+.env.local
+*.local.yaml
+
+# Build artifacts
+dist/
+bin/

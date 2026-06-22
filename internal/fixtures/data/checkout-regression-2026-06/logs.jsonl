@@ -1,0 +1,81 @@
+{"ts":"2026-06-17T14:00:02.341Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2891435, customer_id=CUST-7742, trace_id=tr-291a44c8"}
+{"ts":"2026-06-17T14:00:02.412Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2891435, latency_ms=71, status=success, trace_id=tr-291a44c8"}
+{"ts":"2026-06-17T14:01:15.221Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2891468, customer_id=CUST-3318, trace_id=tr-7b21e409"}
+{"ts":"2026-06-17T14:01:15.310Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2891468, latency_ms=89, status=success, trace_id=tr-7b21e409"}
+{"ts":"2026-06-17T14:03:42.612Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2891502, customer_id=CUST-9101, trace_id=tr-3c8a2d11"}
+{"ts":"2026-06-17T14:03:42.706Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2891502, latency_ms=94, status=success, trace_id=tr-3c8a2d11"}
+{"ts":"2026-06-17T14:05:17.853Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2891521, customer_id=CUST-8201, trace_id=tr-3f7b2e91"}
+{"ts":"2026-06-17T14:05:17.978Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2891521, latency_ms=125, status=success, trace_id=tr-3f7b2e91"}
+{"ts":"2026-06-17T14:07:04.121Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2891589, customer_id=CUST-2245, trace_id=tr-9d4e1a76"}
+{"ts":"2026-06-17T14:07:04.213Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2891589, latency_ms=92, status=success, trace_id=tr-9d4e1a76"}
+{"ts":"2026-06-17T14:08:33.401Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2891612, customer_id=CUST-5612, trace_id=tr-1c3a8f22"}
+{"ts":"2026-06-17T14:08:33.498Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2891612, latency_ms=97, status=success, trace_id=tr-1c3a8f22"}
+{"ts":"2026-06-17T14:10:33.221Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2891687, customer_id=CUST-9105, trace_id=tr-5c1a3d42"}
+{"ts":"2026-06-17T14:10:33.351Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2891687, latency_ms=130, status=success, trace_id=tr-5c1a3d42"}
+{"ts":"2026-06-17T14:12:01.789Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2891734, customer_id=CUST-4498, trace_id=tr-2e7b9c41"}
+{"ts":"2026-06-17T14:12:01.871Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2891734, latency_ms=82, status=success, trace_id=tr-2e7b9c41"}
+{"ts":"2026-06-17T14:13:45.234Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2891802, customer_id=CUST-6189, trace_id=tr-4a9d3f17"}
+{"ts":"2026-06-17T14:13:45.323Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2891802, latency_ms=89, status=success, trace_id=tr-4a9d3f17"}
+{"ts":"2026-06-17T14:15:00.012Z","level":"INFO","svc":"checkout","msg":"Deployment event: version v2.2.8 -> v2.3.0, config_change=batch_size:100->500, sha=abc1234"}
+{"ts":"2026-06-17T14:15:01.445Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2891892, customer_id=CUST-7834, trace_id=tr-9f2b1c55"}
+{"ts":"2026-06-17T14:15:01.631Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2891892, latency_ms=186, status=success, trace_id=tr-9f2b1c55"}
+{"ts":"2026-06-17T14:16:23.567Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2891945, customer_id=CUST-3372, trace_id=tr-7e1c4a29"}
+{"ts":"2026-06-17T14:16:23.733Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2891945, latency_ms=166, status=success, trace_id=tr-7e1c4a29"}
+{"ts":"2026-06-17T14:18:09.234Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2892023, customer_id=CUST-8245, trace_id=tr-3b6f1e88"}
+{"ts":"2026-06-17T14:18:09.412Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2892023, latency_ms=178, status=success, trace_id=tr-3b6f1e88"}
+{"ts":"2026-06-17T14:20:14.678Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2892105, customer_id=CUST-6421, trace_id=tr-a7d4e2f9"}
+{"ts":"2026-06-17T14:20:14.867Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2892105, latency_ms=189, status=success, trace_id=tr-a7d4e2f9"}
+{"ts":"2026-06-17T14:22:01.333Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2892178, customer_id=CUST-2912, trace_id=tr-5e9b3c14"}
+{"ts":"2026-06-17T14:22:01.521Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2892178, latency_ms=188, status=success, trace_id=tr-5e9b3c14"}
+{"ts":"2026-06-17T14:24:32.124Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2892287, customer_id=CUST-5903, trace_id=tr-1e8c7f4a"}
+{"ts":"2026-06-17T14:24:32.342Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2892287, latency_ms=218, status=success, trace_id=tr-1e8c7f4a"}
+{"ts":"2026-06-17T14:25:06.512Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2892401, customer_id=CUST-8876, trace_id=tr-2b4a9d12"}
+{"ts":"2026-06-17T14:25:06.918Z","level":"WARN","svc":"checkout","msg":"GC pause detected: duration_ms=8.5, gen=young, trace_id=tr-2b4a9d12"}
+{"ts":"2026-06-17T14:25:07.104Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2892401, latency_ms=592, status=success, trace_id=tr-2b4a9d12"}
+{"ts":"2026-06-17T14:25:43.089Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2892518, customer_id=CUST-7250, trace_id=tr-8f3c2e67"}
+{"ts":"2026-06-17T14:25:44.021Z","level":"WARN","svc":"checkout","msg":"GC pause detected: duration_ms=12.3, gen=young, trace_id=tr-8f3c2e67"}
+{"ts":"2026-06-17T14:25:44.612Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2892518, latency_ms=1523, status=success, trace_id=tr-8f3c2e67"}
+{"ts":"2026-06-17T14:26:18.234Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2892634, customer_id=CUST-4129, trace_id=tr-3d7e1b44"}
+{"ts":"2026-06-17T14:26:19.456Z","level":"WARN","svc":"checkout","msg":"GC pause detected: duration_ms=18.7, gen=young, trace_id=tr-3d7e1b44"}
+{"ts":"2026-06-17T14:26:20.145Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2892634, latency_ms=1911, status=success, trace_id=tr-3d7e1b44"}
+{"ts":"2026-06-17T14:27:05.678Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2892751, customer_id=CUST-9234, trace_id=tr-5f9a4c21"}
+{"ts":"2026-06-17T14:27:07.234Z","level":"WARN","svc":"checkout","msg":"GC pause detected: duration_ms=25.1, gen=old, trace_id=tr-5f9a4c21"}
+{"ts":"2026-06-17T14:27:08.921Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2892751, latency_ms=3243, status=success, trace_id=tr-5f9a4c21"}
+{"ts":"2026-06-17T14:27:31.412Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2892820, customer_id=CUST-1782, trace_id=tr-6c2a8e54"}
+{"ts":"2026-06-17T14:27:33.211Z","level":"WARN","svc":"checkout","msg":"GC pause detected: duration_ms=89.4, gen=old, trace_id=tr-6c2a8e54"}
+{"ts":"2026-06-17T14:27:34.601Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2892820, latency_ms=3189, status=success, trace_id=tr-6c2a8e54"}
+{"ts":"2026-06-17T14:28:12.123Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2892889, customer_id=CUST-6754, trace_id=tr-7c2d5e81"}
+{"ts":"2026-06-17T14:28:13.567Z","level":"WARN","svc":"checkout","msg":"GC pause detected: duration_ms=94.2, gen=old, trace_id=tr-7c2d5e81"}
+{"ts":"2026-06-17T14:28:14.234Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2892889, latency_ms=2111, status=success, trace_id=tr-7c2d5e81"}
+{"ts":"2026-06-17T14:28:42.456Z","level":"ERROR","svc":"checkout","msg":"OutOfMemoryError: Java heap space; heap_usage=94.2%, threshold=90%, trace_id=unknown"}
+{"ts":"2026-06-17T14:28:42.521Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2892956, customer_id=CUST-8421, trace_id=tr-9b1f3c02"}
+{"ts":"2026-06-17T14:28:44.901Z","level":"WARN","svc":"checkout","msg":"GC pause detected: duration_ms=248.6, gen=old, trace_id=tr-9b1f3c02"}
+{"ts":"2026-06-17T14:28:45.678Z","level":"ERROR","svc":"checkout","msg":"OutOfMemoryError: Java heap space; heap_usage=96.1%, threshold=90%, trace_id=tr-9b1f3c02"}
+{"ts":"2026-06-17T14:28:46.234Z","level":"WARN","svc":"checkout","msg":"Response sent: order_id=ORD-2892956, latency_ms=3813, status=degraded, trace_id=tr-9b1f3c02"}
+{"ts":"2026-06-17T14:29:03.145Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2893034, customer_id=CUST-7105, trace_id=tr-4d8e2f90"}
+{"ts":"2026-06-17T14:29:05.678Z","level":"WARN","svc":"checkout","msg":"GC pause detected: duration_ms=267.3, gen=old, trace_id=tr-4d8e2f90"}
+{"ts":"2026-06-17T14:29:06.234Z","level":"ERROR","svc":"checkout","msg":"OutOfMemoryError: Java heap space; heap_usage=97.8%, threshold=90%, trace_id=tr-4d8e2f90"}
+{"ts":"2026-06-17T14:29:07.156Z","level":"WARN","svc":"checkout","msg":"Response sent: order_id=ORD-2893034, latency_ms=4011, status=degraded, trace_id=tr-4d8e2f90"}
+{"ts":"2026-06-17T14:29:28.901Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2893127, customer_id=CUST-5876, trace_id=tr-6a3f1c44"}
+{"ts":"2026-06-17T14:29:31.412Z","level":"WARN","svc":"checkout","msg":"GC pause detected: duration_ms=241.8, gen=old, trace_id=tr-6a3f1c44"}
+{"ts":"2026-06-17T14:29:32.089Z","level":"ERROR","svc":"checkout","msg":"OutOfMemoryError: Java heap space; heap_usage=98.5%, threshold=90%, trace_id=tr-6a3f1c44"}
+{"ts":"2026-06-17T14:29:32.934Z","level":"WARN","svc":"checkout","msg":"Response sent: order_id=ORD-2893127, latency_ms=4033, status=degraded, trace_id=tr-6a3f1c44"}
+{"ts":"2026-06-17T14:30:02.789Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2893199, customer_id=CUST-1145, trace_id=tr-7d3a8f12"}
+{"ts":"2026-06-17T14:30:04.321Z","level":"ERROR","svc":"checkout","msg":"OutOfMemoryError: Java heap space; heap_usage=98.9%, threshold=90%, trace_id=tr-7d3a8f12"}
+{"ts":"2026-06-17T14:30:05.789Z","level":"WARN","svc":"checkout","msg":"Response sent: order_id=ORD-2893199, latency_ms=2998, status=degraded, trace_id=tr-7d3a8f12"}
+{"ts":"2026-06-17T14:30:15.567Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2893251, customer_id=CUST-9012, trace_id=tr-8c5d2e73"}
+{"ts":"2026-06-17T14:30:18.145Z","level":"WARN","svc":"checkout","msg":"GC pause detected: duration_ms=256.2, gen=old, trace_id=tr-8c5d2e73"}
+{"ts":"2026-06-17T14:30:18.901Z","level":"ERROR","svc":"checkout","msg":"OutOfMemoryError: Java heap space; heap_usage=99.1%, threshold=90%, trace_id=tr-8c5d2e73"}
+{"ts":"2026-06-17T14:30:19.923Z","level":"WARN","svc":"checkout","msg":"Response sent: order_id=ORD-2893251, latency_ms=4356, status=degraded, trace_id=tr-8c5d2e73"}
+{"ts":"2026-06-17T14:31:02.234Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2893378, customer_id=CUST-4567, trace_id=tr-1f7a9e44"}
+{"ts":"2026-06-17T14:31:04.756Z","level":"WARN","svc":"checkout","msg":"GC pause detected: duration_ms=238.5, gen=old, trace_id=tr-1f7a9e44"}
+{"ts":"2026-06-17T14:31:05.612Z","level":"ERROR","svc":"checkout","msg":"OutOfMemoryError: Java heap space; heap_usage=99.2%, threshold=90%, trace_id=tr-1f7a9e44"}
+{"ts":"2026-06-17T14:31:06.789Z","level":"ERROR","svc":"checkout","msg":"Response sent: order_id=ORD-2893378, latency_ms=4555, status=error, trace_id=tr-1f7a9e44"}
+{"ts":"2026-06-17T14:31:45.890Z","level":"ERROR","svc":"checkout","msg":"Circuit breaker opened: too many errors in window, recovering=false"}
+{"ts":"2026-06-17T14:32:10.123Z","level":"INFO","svc":"checkout","msg":"Deployment event: version v2.3.0 -> v2.2.8 rollback initiated, sha=abc1234->prev"}
+{"ts":"2026-06-17T14:32:11.456Z","level":"WARN","svc":"checkout","msg":"GC pause detected: duration_ms=15.2, gen=young, trace_id=unknown"}
+{"ts":"2026-06-17T14:32:45.678Z","level":"INFO","svc":"checkout","msg":"Rollback complete: batch_size=100, version=v2.2.8"}
+{"ts":"2026-06-17T14:33:02.123Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2893512, customer_id=CUST-3298, trace_id=tr-2b4f8d11"}
+{"ts":"2026-06-17T14:33:02.289Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2893512, latency_ms=166, status=success, trace_id=tr-2b4f8d11"}
+{"ts":"2026-06-17T14:33:35.456Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-2893645, customer_id=CUST-7234, trace_id=tr-5c1a2e99"}
+{"ts":"2026-06-17T14:33:35.678Z","level":"INFO","svc":"checkout","msg":"Response sent: order_id=ORD-2893645, latency_ms=222, status=success, trace_id=tr-5c1a2e99"}
