@@ -65,12 +65,20 @@ func styleFor(name string) AgentStyle {
 
 // Renderer 是 TUI 的核心: 把 callback 事件和流式 token 渲染到 stderr。
 // 用 stderr 是为了不污染 stdout (将来如果要把最终报告输出到管道, stdout 干净)。
+//
+// 渲染策略: 行缓冲 (line-buffered)。
+//
+// 多 Scout 真并发时, LLM 一个 chunk 往往只有几个字, 如果每来一块就立即打印,
+// 会出现 "A 的句子 / B 的句子 / A 的下一片" 这种切断现象。
+// 我们给每个 author 维护一个独立的行缓冲, 攒到 '\n' 才整行输出 ——
+// 这样每行都是同一个 author 的完整句子, 可读性立刻提升,
+// 4 个 Scout 仍然交错滚动, 并行 wow 感保留。
 type Renderer struct {
 	mu        sync.Mutex
 	out       *os.File
 	startTime time.Time
-	// streamingFrom 记录当前正在打字的 Agent —— 用来在切换说话人时换行。
-	streamingFrom string
+	// 每个 agent 维护一个未完成行缓冲。
+	pending map[string]*strings.Builder
 	// 每个 agent 的开始时间, 用来计算耗时。
 	startedAt map[string]time.Time
 	enabled   bool
@@ -80,6 +88,7 @@ type Renderer struct {
 func New(out *os.File) *Renderer {
 	return &Renderer{
 		out:       out,
+		pending:   make(map[string]*strings.Builder),
 		startedAt: make(map[string]time.Time),
 		enabled:   true,
 		startTime: time.Now(),
@@ -115,7 +124,7 @@ func (r *Renderer) Banner(model, baseURL, incidentID, alert string) {
 func (r *Renderer) Footer(reportPath string) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	r.flushStreamingLocked()
+	r.flushPendingLocked()
 	elapsed := time.Since(r.startTime)
 	bar := strings.Repeat("═", 60)
 	fmt.Fprintf(r.out, "\n%s%s%s\n", colBold+colCyan, bar, colReset)
@@ -164,7 +173,7 @@ func (r *Renderer) ConsumeEvents(events <-chan *event.Event) error {
 	for ev := range events {
 		if ev.Error != nil {
 			r.mu.Lock()
-			r.flushStreamingLocked()
+			r.flushPendingLocked()
 			fmt.Fprintf(r.out, "%s❌ Error: %s%s\n", colRed, ev.Error.Message, colReset)
 			r.mu.Unlock()
 			return fmt.Errorf("event error: %s", ev.Error.Message)
@@ -186,7 +195,7 @@ func (r *Renderer) ConsumeEvents(events <-chan *event.Event) error {
 		}
 	}
 	r.mu.Lock()
-	r.flushStreamingLocked()
+	r.flushPendingLocked()
 	r.mu.Unlock()
 	return nil
 }
@@ -196,7 +205,7 @@ func (r *Renderer) ConsumeEvents(events <-chan *event.Event) error {
 func (r *Renderer) onAgentStart(name string) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	r.flushStreamingLocked()
+	r.flushPendingLocked()
 	r.startedAt[name] = time.Now()
 	s := styleFor(name)
 	fmt.Fprintf(r.out, "%s%s [%s]%s 启动…\n", s.Color, s.Icon, s.Label, colReset)
@@ -205,7 +214,7 @@ func (r *Renderer) onAgentStart(name string) {
 func (r *Renderer) onAgentDone(name string, err error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	r.flushStreamingLocked()
+	r.flushPendingLocked()
 	s := styleFor(name)
 	dur := time.Duration(0)
 	if start, ok := r.startedAt[name]; ok {
@@ -223,10 +232,8 @@ func (r *Renderer) onAgentDone(name string, err error) {
 func (r *Renderer) onToolCall(toolName string, args []byte) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	r.flushStreamingLocked()
-	s := styleFor(r.streamingFrom) // 工具调用归到当前 agent 头上
+	r.flushPendingLocked()
 	fmt.Fprintf(r.out, "%s    ↳ 🔧 %s%s%s(%s)\n", colDim, colBold, toolName, colReset+colDim, compactArgs(args, 140))
-	_ = s
 	fmt.Fprint(r.out, colReset)
 }
 
@@ -240,23 +247,55 @@ func (r *Renderer) onToolDone(toolName string, err error) {
 	fmt.Fprintf(r.out, "%s    ↳ ✓ %s 返回%s\n", colDim, toolName, colReset)
 }
 
+// streamChunk 把一段流式 token 喂给指定 author 的行缓冲；
+// 每到 '\n' 就整行输出, 不到 '\n' 的尾部留在缓冲里等下次。
 func (r *Renderer) streamChunk(author, chunk string) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	if author != r.streamingFrom {
-		r.flushStreamingLocked()
-		s := styleFor(author)
-		fmt.Fprintf(r.out, "%s%s [%s]%s ", s.Color, s.Icon, s.Label, colReset)
-		r.streamingFrom = author
-	}
-	fmt.Fprint(r.out, chunk)
+	r.appendToPendingLocked(author, chunk)
 }
 
-func (r *Renderer) flushStreamingLocked() {
-	if r.streamingFrom != "" {
-		fmt.Fprintln(r.out)
-		r.streamingFrom = ""
+// appendToPendingLocked 把 chunk 拼到对应 author 的 buffer,
+// 每遇到 '\n' 就 flush 整行 (带前缀)。
+func (r *Renderer) appendToPendingLocked(author, chunk string) {
+	if chunk == "" {
+		return
 	}
+	buf := r.pendingFor(author)
+	for _, ch := range chunk {
+		if ch == '\n' {
+			r.writeLineLocked(author, buf.String())
+			buf.Reset()
+			continue
+		}
+		buf.WriteRune(ch)
+	}
+}
+
+// flushPendingLocked 强制 flush 所有 author 的未完成行;
+// 用于 BeforeAgent / AfterAgent / ToolCall 等"明显需要换行"的边界。
+func (r *Renderer) flushPendingLocked() {
+	for name, buf := range r.pending {
+		if buf.Len() > 0 {
+			r.writeLineLocked(name, buf.String())
+			buf.Reset()
+		}
+	}
+}
+
+// writeLineLocked 输出一整行 (带 author 前缀)。
+func (r *Renderer) writeLineLocked(author, line string) {
+	s := styleFor(author)
+	fmt.Fprintf(r.out, "%s%s [%s]%s %s\n", s.Color, s.Icon, s.Label, colReset, line)
+}
+
+func (r *Renderer) pendingFor(author string) *strings.Builder {
+	if b, ok := r.pending[author]; ok {
+		return b
+	}
+	b := &strings.Builder{}
+	r.pending[author] = b
+	return b
 }
 
 func compactArgs(raw []byte, max int) string {
