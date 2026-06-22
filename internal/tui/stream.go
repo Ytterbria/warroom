@@ -1,13 +1,14 @@
-// Package tui 负责把多 Agent 的执行过程画到终端上：
+// streamRenderer: 按时间顺序往 stderr 滚动打印的 TUI 实现。
 //
-//	- 每个 Scout 一个固定的颜色 + emoji 前缀
-//	- 通过 Agent BeforeAgent/AfterAgent 回调标"启动 / 完成"
-//	- 通过 Tool BeforeTool/AfterTool 回调展示工具调用
-//	- 助手流式 token 走标准 Runner 事件循环
+//   - 每个 Scout 一个固定颜色 + emoji 前缀
+//   - 通过 Agent BeforeAgent/AfterAgent 回调标"启动 / 完成"
+//   - 通过 Tool BeforeTool/AfterTool 回调展示工具调用
+//   - 助手流式 token 走标准 Runner 事件循环
 //
 // 注意：ParallelAgent 内部 4 个 Scout 真并发, 它们的 callback 会乱序到来,
 // 这里我们用 mutex 串行化打印, 保证终端不撕裂; 同时每条输出都自带 [scout-name] 前缀,
 // 用户能用眼睛"分通道"理解。
+
 package tui
 
 import (
@@ -73,7 +74,7 @@ func styleFor(name string) AgentStyle {
 // 我们给每个 author 维护一个独立的行缓冲, 攒到 '\n' 才整行输出 ——
 // 这样每行都是同一个 author 的完整句子, 可读性立刻提升,
 // 4 个 Scout 仍然交错滚动, 并行 wow 感保留。
-type Renderer struct {
+type streamRenderer struct {
 	mu        sync.Mutex
 	out       *os.File
 	startTime time.Time
@@ -84,9 +85,9 @@ type Renderer struct {
 	enabled   bool
 }
 
-// New 构造一个 Renderer。out 一般传 os.Stderr。
-func New(out *os.File) *Renderer {
-	return &Renderer{
+// newStream 构造一个 streamRenderer。out 一般传 os.Stderr。
+func newStream(out *os.File) *streamRenderer {
+	return &streamRenderer{
 		out:       out,
 		pending:   make(map[string]*strings.Builder),
 		startedAt: make(map[string]time.Time),
@@ -95,8 +96,11 @@ func New(out *os.File) *Renderer {
 	}
 }
 
+// OnCancel: stream 模式没有用户主动退出钩子, 这里是空操作。
+func (r *streamRenderer) OnCancel(fn func()) {}
+
 // Banner 打印开场。
-func (r *Renderer) Banner(model, baseURL, incidentID, alert string) {
+func (r *streamRenderer) Banner(model, baseURL, incidentID, alert string) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	bar := strings.Repeat("═", 60)
@@ -121,7 +125,7 @@ func (r *Renderer) Banner(model, baseURL, incidentID, alert string) {
 }
 
 // Footer 打印结束语 + 总耗时。
-func (r *Renderer) Footer(reportPath string) {
+func (r *streamRenderer) Footer(reportPath string) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	r.flushPendingLocked()
@@ -140,7 +144,7 @@ func (r *Renderer) Footer(reportPath string) {
 //
 // 注意：要让 ParallelAgent 里每个子 Agent 各自带这套 callback,
 // 调用方需要在构造 Scout 时把 callback 装上 —— 见 main.go 拼装逻辑。
-func (r *Renderer) AgentCallbacks() *agent.Callbacks {
+func (r *streamRenderer) AgentCallbacks() *agent.Callbacks {
 	cb := agent.NewCallbacks()
 	cb.RegisterBeforeAgent(func(_ context.Context, args *agent.BeforeAgentArgs) (*agent.BeforeAgentResult, error) {
 		r.onAgentStart(args.Invocation.AgentName)
@@ -154,7 +158,7 @@ func (r *Renderer) AgentCallbacks() *agent.Callbacks {
 }
 
 // ToolCallbacks 给 Tool 调用挂前后回调。可视化"工具调用 / 工具返回"。
-func (r *Renderer) ToolCallbacks() *tool.Callbacks {
+func (r *streamRenderer) ToolCallbacks() *tool.Callbacks {
 	cb := tool.NewCallbacks()
 	cb.RegisterBeforeTool(func(_ context.Context, args *tool.BeforeToolArgs) (*tool.BeforeToolResult, error) {
 		r.onToolCall(args.ToolName, args.Arguments)
@@ -169,7 +173,7 @@ func (r *Renderer) ToolCallbacks() *tool.Callbacks {
 
 // ConsumeEvents 把 Runner 返回的事件流画到屏幕上。
 // 这是 M4 的核心循环: 在多 agent 并行场景下, 通过 event.Author 字段把每段流式文本归到对应 scout。
-func (r *Renderer) ConsumeEvents(events <-chan *event.Event) error {
+func (r *streamRenderer) ConsumeEvents(events <-chan *event.Event) error {
 	for ev := range events {
 		if ev.Error != nil {
 			r.mu.Lock()
@@ -202,7 +206,7 @@ func (r *Renderer) ConsumeEvents(events <-chan *event.Event) error {
 
 // ───────────────── 内部 ─────────────────
 
-func (r *Renderer) onAgentStart(name string) {
+func (r *streamRenderer) onAgentStart(name string) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	r.flushPendingLocked()
@@ -211,7 +215,7 @@ func (r *Renderer) onAgentStart(name string) {
 	fmt.Fprintf(r.out, "%s%s [%s]%s 启动…\n", s.Color, s.Icon, s.Label, colReset)
 }
 
-func (r *Renderer) onAgentDone(name string, err error) {
+func (r *streamRenderer) onAgentDone(name string, err error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	r.flushPendingLocked()
@@ -229,7 +233,7 @@ func (r *Renderer) onAgentDone(name string, err error) {
 		s.Color, s.Icon, s.Label, colReset, colGreen, colReset, colDim, dur, colReset)
 }
 
-func (r *Renderer) onToolCall(toolName string, args []byte) {
+func (r *streamRenderer) onToolCall(toolName string, args []byte) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	r.flushPendingLocked()
@@ -237,7 +241,7 @@ func (r *Renderer) onToolCall(toolName string, args []byte) {
 	fmt.Fprint(r.out, colReset)
 }
 
-func (r *Renderer) onToolDone(toolName string, err error) {
+func (r *streamRenderer) onToolDone(toolName string, err error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	if err != nil {
@@ -249,7 +253,7 @@ func (r *Renderer) onToolDone(toolName string, err error) {
 
 // streamChunk 把一段流式 token 喂给指定 author 的行缓冲；
 // 每到 '\n' 就整行输出, 不到 '\n' 的尾部留在缓冲里等下次。
-func (r *Renderer) streamChunk(author, chunk string) {
+func (r *streamRenderer) streamChunk(author, chunk string) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	r.appendToPendingLocked(author, chunk)
@@ -257,7 +261,7 @@ func (r *Renderer) streamChunk(author, chunk string) {
 
 // appendToPendingLocked 把 chunk 拼到对应 author 的 buffer,
 // 每遇到 '\n' 就 flush 整行 (带前缀)。
-func (r *Renderer) appendToPendingLocked(author, chunk string) {
+func (r *streamRenderer) appendToPendingLocked(author, chunk string) {
 	if chunk == "" {
 		return
 	}
@@ -274,7 +278,7 @@ func (r *Renderer) appendToPendingLocked(author, chunk string) {
 
 // flushPendingLocked 强制 flush 所有 author 的未完成行;
 // 用于 BeforeAgent / AfterAgent / ToolCall 等"明显需要换行"的边界。
-func (r *Renderer) flushPendingLocked() {
+func (r *streamRenderer) flushPendingLocked() {
 	for name, buf := range r.pending {
 		if buf.Len() > 0 {
 			r.writeLineLocked(name, buf.String())
@@ -284,12 +288,12 @@ func (r *Renderer) flushPendingLocked() {
 }
 
 // writeLineLocked 输出一整行 (带 author 前缀)。
-func (r *Renderer) writeLineLocked(author, line string) {
+func (r *streamRenderer) writeLineLocked(author, line string) {
 	s := styleFor(author)
 	fmt.Fprintf(r.out, "%s%s [%s]%s %s\n", s.Color, s.Icon, s.Label, colReset, line)
 }
 
-func (r *Renderer) pendingFor(author string) *strings.Builder {
+func (r *streamRenderer) pendingFor(author string) *strings.Builder {
 	if b, ok := r.pending[author]; ok {
 		return b
 	}
