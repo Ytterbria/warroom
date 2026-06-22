@@ -1,0 +1,18 @@
+{"ts":"2026-03-22T17:00:01.231Z","level":"INFO","svc":"checkout","msg":"Request received: order_id=ORD-101, trace_id=tr-aa01"}
+{"ts":"2026-03-22T17:00:01.345Z","level":"INFO","svc":"checkout","msg":"Calling payment.charge for order_id=ORD-101"}
+{"ts":"2026-03-22T17:00:01.421Z","level":"INFO","svc":"checkout","msg":"Response sent: ORD-101 latency_ms=190 status=success"}
+{"ts":"2026-03-22T17:05:11.331Z","level":"INFO","svc":"checkout","msg":"Response sent: ORD-220 latency_ms=185 status=success"}
+{"ts":"2026-03-22T17:08:00.012Z","level":"INFO","svc":"stripe-proxy","msg":"Deploying v2.1 (new fraud check)"}
+{"ts":"2026-03-22T17:08:31.231Z","level":"INFO","svc":"payment","msg":"Calling stripe-proxy.charge, took 1456ms"}
+{"ts":"2026-03-22T17:09:05.412Z","level":"WARN","svc":"payment","msg":"stripe-proxy slow: 1620ms (p95 baseline 200ms)"}
+{"ts":"2026-03-22T17:10:21.331Z","level":"WARN","svc":"checkout","msg":"payment.charge p95 latency 1800ms (was 250ms)"}
+{"ts":"2026-03-22T17:12:55.001Z","level":"WARN","svc":"checkout","msg":"connection pool active=98/100"}
+{"ts":"2026-03-22T17:14:11.123Z","level":"ERROR","svc":"checkout","msg":"connection pool exhausted, waited 5000ms"}
+{"ts":"2026-03-22T17:14:55.342Z","level":"ERROR","svc":"checkout","msg":"connection pool exhausted, waited 5000ms"}
+{"ts":"2026-03-22T17:15:01.231Z","level":"ERROR","svc":"checkout","msg":"upstream timeout from payment, trace_id=tr-zz09"}
+{"ts":"2026-03-22T17:15:30.001Z","level":"ERROR","svc":"checkout","msg":"upstream timeout from payment, trace_id=tr-zz12"}
+{"ts":"2026-03-22T17:16:11.331Z","level":"ERROR","svc":"checkout","msg":"5xx surge: 187 in last 60s"}
+{"ts":"2026-03-22T17:18:00.001Z","level":"INFO","svc":"stripe-proxy","msg":"Rollback v2.1 -> v2.0 initiated"}
+{"ts":"2026-03-22T17:19:30.012Z","level":"INFO","svc":"stripe-proxy","msg":"Rollback complete"}
+{"ts":"2026-03-22T17:21:00.001Z","level":"INFO","svc":"checkout","msg":"connection pool recovered active=42/100"}
+{"ts":"2026-03-22T17:22:00.001Z","level":"INFO","svc":"checkout","msg":"Response sent: ORD-512 latency_ms=210 status=success"}

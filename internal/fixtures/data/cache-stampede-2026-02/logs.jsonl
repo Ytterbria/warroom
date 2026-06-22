@@ -1,0 +1,10 @@
+{"ts":"2026-02-19T21:00:00.001Z","level":"INFO","svc":"search","msg":"cache key sessions-v2 about to expire (TTL countdown 1m)"}
+{"ts":"2026-02-19T21:00:00.451Z","level":"INFO","svc":"search","msg":"cache key sessions-v2 expired"}
+{"ts":"2026-02-19T21:00:00.452Z","level":"WARN","svc":"search","msg":"cache miss burst: 50112 simultaneous misses for sessions-v2"}
+{"ts":"2026-02-19T21:00:01.001Z","level":"WARN","svc":"sessions-rpc","msg":"qps spike: 1000 -> 51000 in 1s"}
+{"ts":"2026-02-19T21:00:05.001Z","level":"ERROR","svc":"sessions-rpc","msg":"backend queue full, dropping requests"}
+{"ts":"2026-02-19T21:00:10.001Z","level":"ERROR","svc":"search","msg":"504 Gateway Timeout from sessions-rpc"}
+{"ts":"2026-02-19T21:00:20.001Z","level":"ERROR","svc":"search","msg":"5xx rate 22% in last 30s"}
+{"ts":"2026-02-19T21:00:32.001Z","level":"INFO","svc":"sessions-rpc","msg":"auto-scale triggered: 4 -> 16 replicas"}
+{"ts":"2026-02-19T21:00:45.001Z","level":"INFO","svc":"sessions-rpc","msg":"queue draining, qps back to 1100"}
+{"ts":"2026-02-19T21:00:55.001Z","level":"INFO","svc":"search","msg":"cache rebuilt for sessions-v2, hit_rate back to 99%"}

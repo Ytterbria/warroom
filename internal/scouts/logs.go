@@ -1,11 +1,9 @@
 // Package scouts 定义 War Room 里各个"专科侦察兵 Agent"。
-// M1 只有一个：LogsScout，专门负责日志侦察。
 //
-// Scout 的职责约束：
-//   - 输入：一段告警描述（自然语言）
-//   - 输出：结构化的发现报告（自然语言）
-//   - 行为：调用本科 Tool 拿原始数据，自己做归纳
-//   - 不负责跨维度综合（那是 Commander 的活儿）
+// 设计约束：
+//   - 每个 Scout 都是 LLMAgent + 单一 Tool 的组合
+//   - Scout 只看本科数据 (Logs 不看 Metrics)
+//   - 所有 Scout 共享同一份回调 (TUI 渲染、tracing 等)
 package scouts
 
 import (
@@ -17,13 +15,6 @@ import (
 	"git.woa.com/carusyang/warroom/internal/tools"
 )
 
-// 这段 prompt 是 LogsScout 的"人设"。
-//
-// 几个考虑：
-//   - 强调"先调工具再下结论"——避免模型不调工具直接编。
-//   - 要求结构化输出（用三段式 FINDINGS / EVIDENCE / HYPOTHESIS），
-//     这是 War Room 后续让 Commander 综合时的"接口约定"。
-//   - 限制只产出与日志直接相关的内容，避免越权猜根因。
 const logsScoutInstruction = `你是 War Room 里的「日志侦察兵」(LogsScout)，专攻线上服务日志分析。
 
 【你的任务】
@@ -53,30 +44,16 @@ HYPOTHESIS (假设)
 - 不要写 "我将…"，直接做事。
 `
 
-// NewLogsScout 构造 LogsScout 实例。
-//
-// 入参 m 是已经构造好的 model.Model（OpenAI 兼容客户端），
-// 由调用方注入——这样 main 可以决定具体模型、key、base url。
-func NewLogsScout(m model.Model) agent.Agent {
-	// 注意：Anthropic 协议要求 max_tokens 必填；OpenAI 路径下可选但推荐显式给。
-	maxTokens := 2048
-	temperature := 0.2 // 低温度：侦察兵要"谨慎、可复现"，不要发挥
-	stream := true     // 流式：让用户能实时看到 Scout 在"想"
-
-	genConfig := model.GenerationConfig{
-		MaxTokens:   &maxTokens,
-		Temperature: &temperature,
-		Stream:      stream,
-	}
-
-	return llmagent.New(
-		"logs-scout",
+// NewLogsScout 构造 LogsScout。cb 可以为 nil。
+func NewLogsScout(m model.Model, cb *Callbacks) agent.Agent {
+	gc := genConfigFor()
+	opts := []llmagent.Option{
 		llmagent.WithModel(m),
 		llmagent.WithDescription("专攻日志根因分析的侦察兵 agent"),
 		llmagent.WithInstruction(logsScoutInstruction),
-		llmagent.WithGenerationConfig(genConfig),
-		llmagent.WithTools([]tool.Tool{
-			tools.NewSearchLogsTool(),
-		}),
-	)
+		llmagent.WithGenerationConfig(gc),
+		llmagent.WithTools([]tool.Tool{tools.NewSearchLogsTool()}),
+	}
+	opts = cb.applyCallbacks(opts)
+	return llmagent.New("logs-scout", opts...)
 }

@@ -1,0 +1,2 @@
+{"ts":"2026-05-08T07:00:00Z","service":"recommend","version":"v1.6.4","sha":"d3e2f10","change":"add user-profile cache, holds refs in static map","author":"helen"}
+{"ts":"2026-05-05T10:00:00Z","service":"recommend","version":"v1.6.3","sha":"c2d1e09","change":"refactor scoring loop","author":"ivan"}

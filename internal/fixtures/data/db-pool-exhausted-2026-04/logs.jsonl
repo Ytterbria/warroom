@@ -1,0 +1,11 @@
+{"ts":"2026-04-15T02:00:01.001Z","level":"INFO","svc":"order","msg":"Request received: order_id=ORD-901, trace_id=tr-x01"}
+{"ts":"2026-04-15T02:00:01.121Z","level":"INFO","svc":"order","msg":"Response sent: ORD-901 latency_ms=120 status=success"}
+{"ts":"2026-04-15T02:10:00.001Z","level":"INFO","svc":"backup-job","msg":"nightly reconciliation started, opens 45 conns"}
+{"ts":"2026-04-15T02:11:00.001Z","level":"WARN","svc":"order","msg":"connection pool active=48/50"}
+{"ts":"2026-04-15T02:13:01.001Z","level":"ERROR","svc":"order","msg":"connection pool exhausted, waited 5000ms"}
+{"ts":"2026-04-15T02:13:55.001Z","level":"ERROR","svc":"order","msg":"connection pool exhausted, waited 5000ms"}
+{"ts":"2026-04-15T02:15:30.001Z","level":"WARN","svc":"order","msg":"p99 latency 6.2s (was 150ms)"}
+{"ts":"2026-04-15T02:20:00.001Z","level":"ERROR","svc":"order","msg":"connection pool exhausted, waited 5000ms"}
+{"ts":"2026-04-15T02:35:00.001Z","level":"INFO","svc":"backup-job","msg":"reconciliation complete, closing conns"}
+{"ts":"2026-04-15T02:36:11.001Z","level":"INFO","svc":"order","msg":"connection pool active=28/50, recovering"}
+{"ts":"2026-04-15T02:37:11.001Z","level":"INFO","svc":"order","msg":"Response sent: ORD-1100 latency_ms=140 status=success"}

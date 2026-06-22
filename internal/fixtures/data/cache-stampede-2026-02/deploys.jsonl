@@ -1,0 +1,2 @@
+{"ts":"2026-02-15T10:00:00Z","service":"search","version":"v4.2.1","sha":"99a8b77","change":"tweak ranking algo","author":"liam"}
+{"ts":"2026-02-10T09:00:00Z","service":"sessions-rpc","version":"v2.5","sha":"31c44d2","change":"reduce replicas 8 -> 4 (cost saving)","author":"mia"}

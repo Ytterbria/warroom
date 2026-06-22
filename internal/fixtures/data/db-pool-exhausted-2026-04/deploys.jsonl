@@ -1,0 +1,2 @@
+{"ts":"2026-04-10T13:30:00Z","service":"order","version":"v3.4.0","sha":"e1f2c34","change":"add idempotency tokens","author":"jane"}
+{"ts":"2026-04-08T11:00:00Z","service":"backup-job","version":"v0.2.1","sha":"f4a5b67","change":"upgrade reconciliation to use main DB pool (was: replica)","author":"kyle"}

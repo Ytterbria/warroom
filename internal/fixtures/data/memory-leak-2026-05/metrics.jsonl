@@ -1,0 +1,15 @@
+{"ts":"2026-05-08T09:00:00Z","metric":"recommend.heap_mb","value":400,"labels":{"svc":"recommend"}}
+{"ts":"2026-05-08T10:00:00Z","metric":"recommend.heap_mb","value":520,"labels":{"svc":"recommend"}}
+{"ts":"2026-05-08T11:00:00Z","metric":"recommend.heap_mb","value":650,"labels":{"svc":"recommend"}}
+{"ts":"2026-05-08T12:00:00Z","metric":"recommend.heap_mb","value":780,"labels":{"svc":"recommend"}}
+{"ts":"2026-05-08T13:00:00Z","metric":"recommend.heap_mb","value":890,"labels":{"svc":"recommend"}}
+{"ts":"2026-05-08T14:00:00Z","metric":"recommend.heap_mb","value":995,"labels":{"svc":"recommend"}}
+{"ts":"2026-05-08T15:00:00Z","metric":"recommend.heap_mb","value":1100,"labels":{"svc":"recommend"}}
+{"ts":"2026-05-08T15:45:00Z","metric":"recommend.heap_mb","value":1198,"labels":{"svc":"recommend"}}
+{"ts":"2026-05-08T15:48:00Z","metric":"recommend.heap_mb","value":405,"labels":{"svc":"recommend"}}
+{"ts":"2026-05-08T09:00:00Z","metric":"recommend.qps","value":210,"labels":{"svc":"recommend"}}
+{"ts":"2026-05-08T11:00:00Z","metric":"recommend.qps","value":215,"labels":{"svc":"recommend"}}
+{"ts":"2026-05-08T13:00:00Z","metric":"recommend.qps","value":220,"labels":{"svc":"recommend"}}
+{"ts":"2026-05-08T15:00:00Z","metric":"recommend.qps","value":218,"labels":{"svc":"recommend"}}
+{"ts":"2026-05-08T15:47:00Z","metric":"recommend.error_rate","value":0.95,"labels":{"svc":"recommend"}}
+{"ts":"2026-05-08T15:50:00Z","metric":"recommend.error_rate","value":0.01,"labels":{"svc":"recommend"}}
